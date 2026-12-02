@@ -1,0 +1,27 @@
+name: Récupérer un site
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: "Lien du site"
+        required: true
+      pages:
+        description: "Nombre de pages"
+        default: "1"
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Récupérer
+        env:
+          URL: ${{ inputs.url }}
+          PAGES: ${{ inputs.pages }}
+        run: python recuperateur.py "$URL" "$PAGES"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site-recupere
+          path: "*.zip"
